@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIYA — Holistic Insights for Youth Awareness</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#FDF8F0;
+  --bg2:#F7EFE0;
+  --ink:#2C1A0E;
+  --ink-soft:rgba(44,26,14,.55);
+  --ink-faint:rgba(44,26,14,.28);
+  --saffron:#E8821A;
+  --saffron-lt:#F5A94A;
+  --gold:#C9901A;
+  --gold-lt:#E8C06A;
+  --gold-pale:#F5E4B0;
+  --terra:#C2511A;
+  --terra-lt:#E07040;
+  --rose:#B85A5A;
+  --sage:#5A7A5A;
+  --sage-lt:#8AAA7A;
+  --teal:#3A7A7A;
+  --vata:#7A8AC2;
+  --pitta:#C25A2A;
+  --kapha:#3A8A6A;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --display:'Cinzel',serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+
+/* ══ SCROLLABLE OUTER SHELL ══ */
+#app{position:relative;min-height:100vh}
+
+/* ══ BOTANICAL FIXED BG ══ */
+.botanical-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.botanical-bg::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 20%,rgba(232,130,26,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 60% at 90% 80%,rgba(201,144,26,.1) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(90,122,90,.06) 0%,transparent 70%);
+}
+/* SVG botanical illustrations in corners */
+.bot-corner{position:absolute;opacity:.08;}
+.bot-tl{top:-20px;left:-20px;width:340px;transform:rotate(0deg);}
+.bot-br{bottom:-20px;right:-20px;width:340px;transform:rotate(180deg);}
+.bot-tr{top:-20px;right:-20px;width:220px;transform:rotate(90deg);opacity:.05;}
+
+/* Grain texture overlay */
+.botanical-bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity:.025;
+}
+
+/* ══ SCREENS — now scrollable sections ══ */
+.screen{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease,transform .5s ease;
+  transform:translateY(20px);
+  overflow-y:auto;
+  background:var(--bg);
+}
+.screen.active{opacity:1;pointer-events:all;transform:translateY(0);}
+.screen.exit{opacity:0;transform:translateY(-20px);pointer-events:none;}
+
+/* ══ ORNAMENTAL DIVIDER ══ */
+.ornament{
+  display:flex;align-items:center;gap:.8rem;
+  width:100%;max-width:560px;margin:1.8rem 0;
+  color:var(--gold);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+}
+.ornament::before,.ornament::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-lt),transparent);
+}
+
+/* ══ LANDING SCREEN ══ */
+#s-land{justify-content:flex-start;padding:0;}
+.land-hero{
+  width:100%;position:relative;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 1.5rem;text-align:center;
+  overflow:hidden;
+}
+.land-hero-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(253,248,240,0) 0%,rgba(247,239,224,.95) 100%),
+    radial-gradient(ellipse 80% 60% at 50% 30%,rgba(232,194,106,.2) 0%,transparent 70%);
+}
+
+/* Mandala rings */
+.mandala-ring{
+  position:absolute;border-radius:50%;border:1px solid var(--gold-lt);
+  opacity:.15;animation:spin var(--spd,80s) linear infinite var(--dir,normal);
+}
+.mr1{width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.mr2{width:420px;height:420px;top:50%;left:50%;transform:translate(-50%,-50%);--spd:50s;--dir:reverse;border-style:dashed;opacity:.1;}
+.mr3{width:260px;height:260px;top:50%;left:50%;transform:translate(-50%,-50%);--spd:35s;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.land-eye{
+  font-family:var(--display);font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--saffron);margin-bottom:1.2rem;
+  animation:up .8s ease .1s both;
+}
+.land-title{
+  font-family:var(--display);
+  font-size:clamp(4.5rem,15vw,10rem);
+  font-weight:700;line-height:.88;letter-spacing:.1em;
+  color:var(--ink);
+  animation:up .8s ease .25s both;
+  text-shadow:0 2px 20px rgba(232,130,26,.15);
+}
+.land-title .hi{color:var(--terra);}
+.land-title .ya{color:var(--gold);font-style:italic;}
+.land-full-name{
+  font-family:var(--serif);font-size:clamp(.9rem,2vw,1.1rem);
+  font-style:italic;letter-spacing:.08em;
+  color:var(--ink-soft);margin-top:.6rem;margin-bottom:.5rem;
+  animation:up .8s ease .4s both;
+}
+.land-tagline{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--saffron);margin-bottom:2.5rem;
+  animation:up .8s ease .5s both;
+}
+.land-pills{
+  display:flex;gap:.8rem;justify-content:center;margin-bottom:2.8rem;flex-wrap:wrap;
+  animation:up .8s ease .6s both;
+}
+.dosha-pill{
+  display:flex;align-items:center;gap:.5rem;padding:.4rem 1rem;
+  border-radius:20px;border:1.5px solid rgba(44,26,14,.12);
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);background:rgba(255,255,255,.7);backdrop-filter:blur(6px);
+}
+.dp-dot{width:7px;height:7px;border-radius:50%;}
+.btn-begin{
+  background:linear-gradient(135deg,var(--terra) 0%,var(--saffron) 55%,var(--gold) 100%);
+  color:#fff;border:none;padding:1.1rem 4rem;
+  font-family:var(--display);font-size:.68rem;
+  letter-spacing:.3em;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;border-radius:2px;
+  animation:up .8s ease .75s both;
+  box-shadow:0 12px 40px rgba(194,81,26,.3),0 2px 0 rgba(255,255,255,.2) inset;
+}
+.btn-begin:hover{transform:scale(1.04) translateY(-2px);box-shadow:0 18px 50px rgba(194,81,26,.4);}
+.land-note{margin-top:1.8rem;font-size:.65rem;color:var(--ink-faint);letter-spacing:.05em;animation:up .8s ease .9s both;}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--ink-faint);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  animation:bounce 2s ease-in-out infinite;
+  cursor:pointer;
+}
+.scroll-hint-arrow{font-size:1.2rem;color:var(--saffron);}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* ── INTRO SECTION (within landing, scrollable) ── */
+.land-intro{width:100%;background:var(--bg2);border-top:1px solid rgba(44,26,14,.08);}
+.intro-inner{max-width:900px;margin:0 auto;padding:5rem 2rem;}
+
+.section-eyebrow{
+  font-family:var(--display);font-size:.55rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--saffron);margin-bottom:1rem;
+}
+.section-title{
+  font-family:var(--serif);font-size:clamp(1.8rem,4vw,3rem);font-weight:300;
+  line-height:1.2;color:var(--ink);margin-bottom:1.5rem;
+}
+.section-title em{color:var(--terra);font-style:italic;}
+.section-body{font-size:.95rem;line-height:1.9;color:var(--ink-soft);max-width:680px;}
+
+/* Features grid */
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;margin-top:2.5rem;
+}
+.feat-card{
+  background:rgba(255,255,255,.7);border:1.5px solid rgba(44,26,14,.08);
+  border-radius:10px;padding:1.4rem;backdrop-filter:blur(6px);
+  transition:transform .25s,box-shadow .25s;
+  border-top:3px solid;
+}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(44,26,14,.1);}
+.feat-icon{font-size:1.8rem;margin-bottom:.7rem;}
+.feat-title{font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:.4rem;}
+.feat-desc{font-size:.8rem;line-height:1.65;color:var(--ink-soft);}
+
+/* Challenges strip */
+.challenges-strip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;margin-top:2.5rem;
+}
+.chal-card{
+  padding:1.3rem;border-radius:8px;
+  border:1.5px solid rgba(44,26,14,.08);
+  background:rgba(255,255,255,.5);
+}
+.chal-icon{font-size:1.4rem;margin-bottom:.6rem;}
+.chal-title{font-size:.78rem;font-weight:500;letter-spacing:.05em;color:var(--terra);margin-bottom:.4rem;text-transform:uppercase;}
+.chal-desc{font-size:.8rem;line-height:1.65;color:var(--ink-soft);}
+
+/* Venn diagram */
+.venn-wrap{
+  margin-top:3rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+}
+.venn-title{font-family:var(--serif);font-size:1.2rem;font-weight:300;color:var(--ink);text-align:center;}
+.venn-svg-wrap{width:100%;max-width:520px;position:relative;}
+.venn-legend{
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:.5rem;
+}
+.venn-leg-item{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--ink-soft);}
+.venn-leg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* Intro disclaimer */
+.intro-disclaimer{
+  margin-top:1.5rem;
+  display:flex;align-items:flex-start;gap:.8rem;
+  background:rgba(201,144,26,.07);
+  border:1.5px solid rgba(201,144,26,.2);
+  border-radius:8px;padding:1rem 1.2rem;
+  font-size:.8rem;line-height:1.7;color:var(--ink-soft);
+  max-width:680px;
+}
+.disc-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
+
+/* Result-screen personal Venn */
+.result-venn{
+  width:100%;margin-bottom:1.2rem;
+  animation:up .7s ease .18s both;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+}
+.rv-label{
+  font-family:var(--display);font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--saffron);
+}
+.rv-svg-wrap{width:100%;max-width:340px;}
+.rv-legend{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.rv-leg{display:flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--ink-soft);}
+.rv-dot{width:8px;height:8px;border-radius:50%;}
+
+/* About Dhriti */
+.about-dhriti{
+  max-width:900px;margin:0 auto;padding:5rem 2rem;
+  display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:start;
+}
+@media(max-width:640px){.about-dhriti{grid-template-columns:1fr;}}
+.dhriti-avatar{
+  width:160px;height:160px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-pale),var(--saffron-lt));
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;border:3px solid var(--gold-lt);
+  box-shadow:0 8px 32px rgba(201,144,26,.2);
+  flex-shrink:0;
+}
+.dhriti-name{
+  font-family:var(--display);font-size:1.6rem;font-weight:600;
+  color:var(--ink);margin-bottom:.3rem;letter-spacing:.05em;
+}
+.dhriti-title{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--saffron);margin-bottom:1.2rem;font-family:var(--display);
+}
+.dhriti-bio{font-size:.92rem;line-height:1.95;color:var(--ink-soft);}
+.dhriti-bio p{margin-bottom:1rem;}
+.dhriti-bio p:last-child{margin-bottom:0;}
+.dhriti-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;}
+.dhriti-chip{
+  padding:.3rem .85rem;border-radius:20px;
+  font-size:.68rem;letter-spacing:.08em;
+  background:rgba(232,130,26,.1);border:1px solid rgba(232,130,26,.25);
+  color:var(--terra);
+}
+
+.land-begin-btn-wrap{
+  width:100%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;padding:4rem 2rem;
+  gap:1rem;border-top:1px solid rgba(44,26,14,.06);
+}
+.land-begin-btn-wrap .btn-begin{animation:none;}
+
+@keyframes up{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══ QUIZ SCREEN ══ */
+#s-quiz{justify-content:flex-start;padding:0;}
+.quiz-wrap{width:100%;max-width:700px;margin:auto;padding:3rem 2rem;min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
+.quiz-topbar{display:flex;align-items:center;gap:1.2rem;margin-bottom:3rem;}
+.q-back{background:transparent;border:none;color:var(--ink-soft);font-size:1.1rem;cursor:pointer;padding:.2rem .3rem;transition:color .2s;line-height:1;}
+.q-back:hover{color:var(--ink);}
+.q-bar-out{flex:1;height:3px;background:rgba(44,26,14,.1);border-radius:2px;}
+.q-bar-in{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--terra),var(--saffron),var(--gold));transition:width .5s cubic-bezier(.4,0,.2,1);}
+.q-counter{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;}
+.q-cat{font-family:var(--display);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saffron);margin-bottom:.8rem;font-weight:400;}
+.q-text{font-family:var(--serif);font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:300;line-height:1.3;color:var(--ink);margin-bottom:2rem;}
+.q-opts{display:flex;flex-direction:column;gap:.65rem;}
+.q-opt{
+  background:rgba(255,255,255,.8);border:1.5px solid rgba(44,26,14,.1);
+  padding:.95rem 1.2rem;cursor:pointer;
+  display:flex;align-items:flex-start;gap:.9rem;
+  transition:all .22s;text-align:left;
+  color:var(--ink-soft);font-family:var(--sans);font-size:.88rem;line-height:1.58;width:100%;
+  backdrop-filter:blur(6px);border-radius:6px;
+}
+.q-opt:hover{border-color:var(--saffron-lt);background:rgba(232,130,26,.07);color:var(--ink);transform:translateX(4px);}
+.q-opt.sel{border-color:var(--terra);background:linear-gradient(135deg,rgba(194,81,26,.08),rgba(201,144,26,.06));color:var(--ink);box-shadow:0 4px 16px rgba(194,81,26,.12);}
+.opt-ltr{width:26px;height:26px;flex-shrink:0;border-radius:50%;border:1.5px solid rgba(44,26,14,.18);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:500;transition:all .22s;color:var(--ink-soft);margin-top:1px;background:rgba(255,255,255,.9);}
+.q-opt.sel .opt-ltr,.q-opt:hover .opt-ltr{background:linear-gradient(135deg,var(--terra),var(--saffron));border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(194,81,26,.28);}
+.q-next-row{margin-top:1.8rem;display:flex;justify-content:flex-end;}
+.btn-qnext{background:linear-gradient(135deg,var(--terra),var(--saffron));color:#fff;border:none;padding:.85rem 2.5rem;font-family:var(--display);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .22s;border-radius:2px;opacity:.3;pointer-events:none;box-shadow:0 6px 20px rgba(194,81,26,.22);}
+.btn-qnext.on{opacity:1;pointer-events:all;}
+.btn-qnext.on:hover{transform:translateX(4px);box-shadow:0 8px 28px rgba(194,81,26,.38);}
+
+/* ══ RESULT SCREEN ══ */
+#s-result{justify-content:flex-start;overflow-y:auto;}
+.result-inner{width:100%;max-width:640px;margin:0 auto;padding:3rem 1.5rem 5rem;display:flex;flex-direction:column;align-items:center;}
+
+/* Dual dosha header */
+.dual-header{width:100%;text-align:center;margin-bottom:2rem;animation:up .6s ease .1s both;}
+.r-over{font-family:var(--display);font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--saffron);margin-bottom:1.2rem;}
+.dual-title{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4rem);font-weight:300;line-height:1.1;color:var(--ink);}
+.dual-title .d1{font-style:italic;}
+.dual-sep{color:var(--gold);margin:0 .5rem;font-size:1.2rem;}
+.dual-sub{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:.6rem;}
+
+/* Dosha split cards */
+.dosha-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;margin-bottom:1.2rem;animation:up .6s ease .2s both;}
+.ds-card{background:rgba(255,255,255,.85);border:1.5px solid rgba(44,26,14,.1);backdrop-filter:blur(8px);border-radius:10px;padding:1.5rem 1.2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem;transition:transform .25s,box-shadow .25s;position:relative;border-top:3px solid;}
+.ds-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(44,26,14,.1);}
+.ds-tag{position:absolute;top:-.7rem;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;padding:.18rem .65rem;border-radius:20px;font-weight:600;white-space:nowrap;}
+.ds-dominant .ds-tag{background:var(--terra);color:#fff;}
+.ds-secondary .ds-tag{background:rgba(44,26,14,.12);color:var(--ink-soft);}
+.ds-emoji{font-size:2.2rem;margin-top:.4rem;}
+.ds-name{font-family:var(--serif);font-size:1.8rem;font-weight:300;line-height:1;}
+.ds-elem{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;opacity:.55;}
+.ds-bar-wrap{width:100%;height:5px;background:rgba(44,26,14,.08);border-radius:3px;overflow:hidden;margin-top:.5rem;}
+.ds-bar{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0%;}
+.ds-pct{font-size:.72rem;font-weight:500;opacity:.7;}
+
+/* Score breakdown */
+.score-breakdown{width:100%;background:rgba(255,255,255,.75);border:1.5px solid rgba(44,26,14,.09);border-radius:10px;padding:1.2rem 1.4rem;margin-bottom:1.2rem;backdrop-filter:blur(6px);animation:up .6s ease .3s both;}
+.sb-label{font-family:var(--display);font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.sb-rows{display:flex;flex-direction:column;gap:.75rem;}
+.sb-row{display:flex;align-items:center;gap:.9rem;}
+.sb-icon{font-size:1.1rem;width:24px;text-align:center;flex-shrink:0;}
+.sb-info{flex:1;}
+.sb-name{font-size:.78rem;font-weight:400;color:var(--ink);margin-bottom:.3rem;}
+.sb-track{height:6px;background:rgba(44,26,14,.08);border-radius:3px;overflow:hidden;}
+.sb-fill{height:100%;border-radius:3px;transition:width 1.4s cubic-bezier(.4,0,.2,1);width:0%;}
+.sb-val{font-size:.7rem;font-weight:500;color:var(--ink-soft);width:28px;text-align:right;flex-shrink:0;}
+
+/* Elemental qualities */
+.elem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;width:100%;margin-bottom:1.2rem;animation:up .6s ease .4s both;}
+.eq-card{background:rgba(255,255,255,.7);border:1.5px solid rgba(44,26,14,.08);border-radius:8px;padding:.9rem .7rem;text-align:center;transition:transform .2s;}
+.eq-card:hover{transform:scale(1.04);}
+.eq-icon{font-size:1.4rem;margin-bottom:.3rem;}
+.eq-label{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.2rem;}
+.eq-val{font-size:.78rem;font-weight:400;color:var(--ink);}
+
+/* Section title for result components */
+.comp-section-title{
+  width:100%;display:flex;align-items:center;gap:.8rem;margin:1.8rem 0 1rem;
+  animation:up .6s ease both;
+}
+.cst-icon{font-size:1.4rem;}
+.cst-text{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--ink);}
+.cst-sub{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.15rem;}
+.cst-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(44,26,14,.12),transparent);}
+
+/* Generic component block */
+.comp-block{width:100%;background:rgba(255,255,255,.78);border:1.5px solid rgba(44,26,14,.08);border-radius:10px;padding:1.4rem;margin-bottom:1rem;backdrop-filter:blur(8px);animation:up .6s ease both;}
+
+/* Routine */
+.routine-timeline{display:flex;flex-direction:column;}
+.rt-item{display:flex;gap:.9rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid rgba(44,26,14,.05);}
+.rt-item:last-child{border-bottom:none;}
+.rt-time-col{width:68px;flex-shrink:0;text-align:right;}
+.rt-time{font-size:.68rem;font-weight:500;color:var(--terra);letter-spacing:.04em;}
+.rt-period{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+.rt-dot-col{display:flex;flex-direction:column;align-items:center;padding-top:.25rem;flex-shrink:0;}
+.rt-dot{width:8px;height:8px;border-radius:50%;border:2px solid;flex-shrink:0;}
+.rt-line{width:1px;flex:1;min-height:22px;background:rgba(44,26,14,.1);margin-top:3px;}
+.rt-label{font-size:.84rem;font-weight:400;color:var(--ink);margin-bottom:.15rem;}
+.rt-detail{font-size:.74rem;line-height:1.58;color:var(--ink-soft);}
+
+/* Foods */
+.foods-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.foods-col{display:flex;flex-direction:column;gap:.35rem;}
+.foods-col-hdr{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;margin-bottom:.3rem;}
+.food-chip{display:flex;align-items:center;gap:.5rem;padding:.38rem .7rem;border-radius:6px;font-size:.77rem;color:var(--ink);}
+.food-chip.yes{background:rgba(90,122,90,.1);border:1px solid rgba(90,122,90,.18);}
+.food-chip.no{background:rgba(194,81,26,.07);border:1px solid rgba(194,81,26,.14);}
+.food-chip-icon{font-size:.92rem;flex-shrink:0;}
+
+/* Mindfulness */
+.mind-cards{display:flex;flex-direction:column;gap:.7rem;}
+.mind-card{display:flex;gap:1rem;align-items:flex-start;padding:.9rem;border-radius:8px;background:rgba(44,26,14,.025);border:1px solid rgba(44,26,14,.07);transition:background .2s;}
+.mind-card:hover{background:rgba(44,26,14,.05);}
+.mind-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem;}
+.mind-name{font-size:.86rem;font-weight:400;color:var(--ink);margin-bottom:.2rem;}
+.mind-desc{font-size:.76rem;line-height:1.6;color:var(--ink-soft);}
+.mind-duration{margin-top:.4rem;display:inline-block;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .55rem;border-radius:20px;background:rgba(44,26,14,.07);color:var(--ink-soft);}
+
+/* Senses */
+.senses-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.sense-card{border-radius:8px;padding:1rem;border:1px solid rgba(44,26,14,.08);background:rgba(44,26,14,.022);}
+.sense-type{font-family:var(--display);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.sense-item{display:flex;align-items:center;gap:.5rem;margin-bottom:.32rem;}
+.sense-emoji{font-size:.95rem;}
+.sense-text{font-size:.77rem;color:var(--ink);}
+.sense-note{font-size:.68rem;color:var(--ink-soft);margin-top:.5rem;line-height:1.5;font-style:italic;}
+
+/* Compatibility */
+.compat-pair{display:flex;align-items:flex-start;gap:.8rem;padding:.85rem;border-radius:8px;margin-bottom:.65rem;border:1px solid rgba(44,26,14,.07);background:rgba(44,26,14,.018);}
+.compat-pair:last-child{margin-bottom:0;}
+.compat-emojis{font-size:1.25rem;flex-shrink:0;letter-spacing:-.1rem;}
+.compat-label{font-size:.8rem;font-weight:400;color:var(--ink);margin-bottom:.2rem;}
+.compat-desc{font-size:.73rem;line-height:1.58;color:var(--ink-soft);}
+.compat-badge{margin-left:auto;flex-shrink:0;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:20px;font-weight:500;}
+.badge-harmony{background:rgba(90,122,90,.15);color:var(--sage);}
+.badge-balance{background:rgba(201,144,26,.15);color:var(--gold);}
+.badge-challenge{background:rgba(194,81,26,.12);color:var(--terra);}
+.balance-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.balance-chip{padding:.3rem .85rem;border-radius:20px;font-size:.7rem;background:rgba(44,26,14,.05);color:var(--ink-soft);border:1px solid rgba(44,26,14,.09);}
+
+/* Traits */
+.r-traits{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0;animation:up .6s ease both;}
+.r-trait{padding:.3rem .9rem;border:1.5px solid;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;background:rgba(255,255,255,.65);}
+.r-line{width:60px;height:2px;margin:1rem 0;background:linear-gradient(90deg,var(--terra),var(--gold));animation:up .6s ease both;}
+.r-desc{font-size:.9rem;line-height:1.88;color:var(--ink-soft);text-align:center;max-width:500px;margin-bottom:1.2rem;animation:up .6s ease both;}
+
+/* CTA buttons */
+.r-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem;animation:up .6s ease both;}
+.btn-tochat{background:linear-gradient(135deg,var(--terra) 0%,var(--saffron) 55%,var(--gold) 100%);color:#fff;border:none;padding:1rem 2.8rem;font-family:var(--display);font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:all .25s;border-radius:2px;box-shadow:0 8px 28px rgba(194,81,26,.28);}
+.btn-tochat:hover{transform:scale(1.04);box-shadow:0 12px 36px rgba(194,81,26,.4);}
+.btn-redo{background:rgba(255,255,255,.8);border:1.5px solid rgba(44,26,14,.15);color:var(--ink-soft);padding:1rem 1.8rem;font-family:var(--display);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .22s;border-radius:2px;}
+.btn-redo:hover{border-color:var(--saffron-lt);color:var(--ink);background:#fff;}
+
+/* ══ CHAT SCREEN ══ */
+#s-chat{justify-content:flex-start;padding:0;overflow:hidden;}
+.chat-shell{width:100%;height:100vh;max-width:860px;margin:0 auto;display:flex;flex-direction:column;border-left:1px solid rgba(44,26,14,.08);border-right:1px solid rgba(44,26,14,.08);background:rgba(253,248,240,.92);backdrop-filter:blur(20px);}
+.c-hdr{flex-shrink:0;padding:.85rem 1.4rem;border-bottom:1.5px solid rgba(44,26,14,.1);display:flex;align-items:center;gap:.85rem;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);}
+.c-logo{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:.12em;background:linear-gradient(135deg,var(--terra),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.c-hdiv{width:1px;height:20px;background:rgba(44,26,14,.12);}
+.c-pip{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.88rem;}
+.c-hinfo{flex:1;}
+.c-hname{font-size:.8rem;font-weight:400;color:var(--ink);}
+.c-hsub{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+.c-retake{background:transparent;border:1.5px solid rgba(44,26,14,.15);color:var(--ink-soft);padding:.28rem .75rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:var(--sans);border-radius:2px;}
+.c-retake:hover{color:var(--terra);border-color:var(--saffron-lt);}
+.c-msgs{flex:1;overflow-y:auto;padding:1.4rem;display:flex;flex-direction:column;gap:1rem;scrollbar-width:thin;scrollbar-color:rgba(194,81,26,.2) transparent;}
+.c-msgs::-webkit-scrollbar{width:3px;}
+.c-msgs::-webkit-scrollbar-thumb{background:rgba(194,81,26,.2);border-radius:2px;}
+.msg{display:flex;gap:.65rem;animation:msgin .3s ease;}
+@keyframes msgin{from{opacity:0;transform:translateY(5px);}}
+.msg.user{flex-direction:row-reverse;}
+.m-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;margin-top:3px;display:flex;align-items:center;justify-content:center;font-size:.82rem;background:rgba(44,26,14,.07);border:1px solid rgba(44,26,14,.1);}
+.msg.user .m-av{font-size:.56rem;font-weight:600;background:linear-gradient(135deg,var(--terra),var(--saffron));color:#fff;border:none;}
+.m-body{max-width:76%;}
+.m-bubble{padding:.8rem 1rem;font-size:.86rem;line-height:1.74;}
+.msg.hiya .m-bubble{background:rgba(255,255,255,.92);border:1.5px solid rgba(44,26,14,.09);color:var(--ink);border-radius:0 10px 10px 10px;box-shadow:0 2px 10px rgba(44,26,14,.06);}
+.msg.user .m-bubble{background:linear-gradient(135deg,rgba(194,81,26,.1),rgba(201,144,26,.08));border:1.5px solid rgba(194,81,26,.16);color:var(--ink);border-radius:10px 0 10px 10px;text-align:right;}
+.typing{display:flex;gap:4px;align-items:center;padding:3px 0;}
+.td{width:5px;height:5px;border-radius:50%;background:rgba(44,26,14,.3);animation:td 1.2s ease-in-out infinite;}
+.td:nth-child(2){animation-delay:.2s;}.td:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-6px);opacity:1;}}
+.c-suggs{flex-shrink:0;padding:.5rem 1.4rem .3rem;display:flex;flex-wrap:wrap;gap:.45rem;border-top:1px solid rgba(44,26,14,.06);}
+.sugg{background:rgba(255,255,255,.85);border:1.5px solid rgba(44,26,14,.1);color:var(--ink-soft);padding:.28rem .85rem;font-size:.7rem;cursor:pointer;transition:all .2s;font-family:var(--sans);border-radius:20px;white-space:nowrap;}
+.sugg:hover{background:rgba(232,130,26,.1);border-color:var(--saffron-lt);color:var(--ink);}
+.c-irow{flex-shrink:0;padding:.75rem 1.1rem;display:flex;gap:.6rem;align-items:flex-end;border-top:1.5px solid rgba(44,26,14,.1);background:rgba(255,255,255,.95);}
+.c-ta{flex:1;background:rgba(253,248,240,.9);border:1.5px solid rgba(44,26,14,.12);color:var(--ink);padding:.68rem .9rem;font-family:var(--sans);font-size:.86rem;resize:none;outline:none;min-height:40px;max-height:110px;line-height:1.5;border-radius:4px;transition:border-color .2s,box-shadow .2s;}
+.c-ta::placeholder{color:rgba(44,26,14,.3);}
+.c-ta:focus{border-color:var(--saffron-lt);box-shadow:0 0 0 3px rgba(232,130,26,.1);}
+.btn-send{width:40px;height:40px;flex-shrink:0;background:linear-gradient(135deg,var(--terra),var(--saffron));border:none;color:#fff;font-size:.95rem;cursor:pointer;transition:all .22s;display:flex;align-items:center;justify-content:center;border-radius:4px;box-shadow:0 4px 14px rgba(194,81,26,.3);}
+.btn-send:hover{transform:scale(1.08);box-shadow:0 6px 18px rgba(194,81,26,.45);}
+.btn-send:disabled{background:rgba(44,26,14,.1);color:rgba(44,26,14,.25);cursor:not-allowed;box-shadow:none;}
+.about-tog{flex-shrink:0;background:transparent;border:none;color:var(--ink-faint);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:.4rem 1.4rem;text-align:center;border-top:1px solid rgba(44,26,14,.06);font-family:var(--sans);transition:color .2s;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.about-tog:hover{color:var(--terra);}
+.about-drw{flex-shrink:0;max-height:0;overflow:hidden;transition:max-height .4s ease;background:rgba(247,239,224,.6);border-top:1px solid rgba(44,26,14,.06);}
+.about-drw.open{max-height:200px;overflow-y:auto;}
+.about-grid{padding:1.2rem 1.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.a-card-label{font-family:var(--display);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron);margin-bottom:.35rem;}
+.a-card-text{font-size:.75rem;line-height:1.62;color:var(--ink-soft);}
+
+@media(max-width:540px){
+  .dosha-split,.foods-grid,.senses-grid,.about-grid{grid-template-columns:1fr;}
+  .elem-grid{grid-template-columns:repeat(2,1fr);}
+  .m-body{max-width:88%;}
+  .c-suggs{display:none;}
+  .land-title{font-size:clamp(3.5rem,18vw,7rem);}
+}
+</style>
+</head>
+<body>
+
+<!-- FIXED BOTANICAL BACKGROUND -->
+<div class="botanical-bg">
+  <!-- Top-left botanical corner -->
+  <svg class="bot-corner bot-tl" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#C9901A" stroke-width="1.2" fill="none">
+      <!-- Large leaf -->
+      <path d="M20,280 Q80,200 140,160 Q160,100 120,40"/>
+      <path d="M20,280 Q60,220 100,200 Q130,160 120,40" stroke-width=".7"/>
+      <!-- Leaf veins -->
+      <path d="M70,240 Q90,220 100,200" stroke-width=".6"/>
+      <path d="M90,210 Q110,195 115,175" stroke-width=".6"/>
+      <!-- Lotus petals -->
+      <ellipse cx="40" cy="260" rx="18" ry="28" transform="rotate(-20 40 260)" opacity=".6"/>
+      <ellipse cx="60" cy="250" rx="16" ry="26" transform="rotate(-5 60 250)" opacity=".5"/>
+      <!-- Paisley curl -->
+      <path d="M10,180 Q30,160 50,170 Q70,180 60,200 Q50,220 30,215 Q10,210 10,180Z"/>
+      <!-- Small flowers -->
+      <circle cx="150" cy="50" r="5"/>
+      <circle cx="150" cy="50" r="12" stroke-dasharray="4,4"/>
+      <circle cx="170" cy="70" r="4"/>
+      <!-- Swirls -->
+      <path d="M0,100 Q20,90 25,75 Q30,60 20,55"/>
+      <path d="M15,130 Q35,115 38,100"/>
+    </g>
+  </svg>
+  <!-- Bottom-right botanical corner -->
+  <svg class="bot-corner bot-br" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#C9901A" stroke-width="1.2" fill="none">
+      <path d="M20,280 Q80,200 140,160 Q160,100 120,40"/>
+      <path d="M20,280 Q60,220 100,200 Q130,160 120,40" stroke-width=".7"/>
+      <path d="M70,240 Q90,220 100,200" stroke-width=".6"/>
+      <path d="M90,210 Q110,195 115,175" stroke-width=".6"/>
+      <ellipse cx="40" cy="260" rx="18" ry="28" transform="rotate(-20 40 260)" opacity=".6"/>
+      <ellipse cx="60" cy="250" rx="16" ry="26" transform="rotate(-5 60 250)" opacity=".5"/>
+      <path d="M10,180 Q30,160 50,170 Q70,180 60,200 Q50,220 30,215 Q10,210 10,180Z"/>
+      <circle cx="150" cy="50" r="5"/>
+      <circle cx="150" cy="50" r="12" stroke-dasharray="4,4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SCREEN 1: LANDING (hero + intro + about + CTA)
+═══════════════════════════════════════════════════ -->
+<div class="screen active" id="s-land">
+
+  <!-- HERO -->
+  <div class="land-hero">
+    <div class="land-hero-bg"></div>
+    <!-- Mandala rings -->
+    <div class="mandala-ring mr1"></div>
+    <div class="mandala-ring mr2"></div>
+    <div class="mandala-ring mr3"></div>
+
+    <p class="land-eye">Ancient Wisdom · Modern AI · Youth Wellness</p>
+    <h1 class="land-title"><span class="hi">HI</span><span class="ya">YA</span></h1>
+    <p class="land-full-name">Holistic Insights for Youth Awareness</p>
+    <p class="land-tagline">Ayurveda · AI · Empowered Youth</p>
+    <div class="land-pills">
+      <div class="dosha-pill"><div class="dp-dot" style="background:#7A8AC2"></div>Vata</div>
+      <div class="dosha-pill"><div class="dp-dot" style="background:#C25A2A"></div>Pitta</div>
+      <div class="dosha-pill"><div class="dp-dot" style="background:#3A8A6A"></div>Kapha</div>
+    </div>
+    <button class="btn-begin" onclick="scrollToIntro()">Discover Your Dosha</button>
+    <p class="land-note">Wellness education only · Not medical advice · IEEE 2025 · By Upadhriti Ghosh</p>
+    <div class="scroll-hint" onclick="scrollToIntro()">
+      <span>Learn More</span>
+      <span class="scroll-hint-arrow">↓</span>
+    </div>
+  </div>
+
+  <!-- INTRO SECTION -->
+  <div class="land-intro" id="intro-section">
+    <div class="intro-inner">
+
+      <!-- What is HIYA -->
+      <p class="section-eyebrow">What is HIYA?</p>
+      <h2 class="section-title">Empowering youth to take charge of their <em>holistic wellbeing</em></h2>
+      <p class="section-body">HIYA empowers users to take charge of their holistic health with a seamless Ayurvedic experience. The platform allows users to explore personalized wellness routines, discover herbal and lifestyle guidance suited to their unique constitution, and receive timely lifestyle recommendations — all in one intuitive interface.</p>
+      <p class="section-body" style="margin-top:1rem">By blending 5,000 years of Ayurvedic wisdom with the power of modern AI, HIYA gives every student a wellness companion that speaks their language. Discover your unique dosha body type, build daily routines that actually fit your life, and explore time-tested natural guidance — something powerful, effective, and with no side effects.</p>
+      <div class="intro-disclaimer">
+        <span class="disc-icon">🛡️</span>
+        <span>HIYA is a wellness education platform — not a medical service. All guidance is lifestyle-focused and suitable for K–12 students. For any health concerns, always consult a qualified healthcare professional.</span>
+      </div>
+
+      <!-- Features grid -->
+      <div class="features-grid">
+        <div class="feat-card" style="border-top-color:#7A8AC2">
+          <div class="feat-icon">🧬</div>
+          <div class="feat-title">Dosha Profiling</div>
+          <div class="feat-desc">A scientifically-grounded questionnaire uncovers your primary and secondary Ayurvedic constitution — Vata, Pitta, or Kapha — for truly personalized guidance.</div>
+        </div>
+        <div class="feat-card" style="border-top-color:#C25A2A">
+          <div class="feat-icon">🤖</div>
+          <div class="feat-title">AI Wellness Chat</div>
+          <div class="feat-desc">Powered by Claude AI, HIYA answers your wellness questions — nutrition, sleep, stress, mindfulness, music therapy — all tailored to your dosha.</div>
+        </div>
+        <div class="feat-card" style="border-top-color:#3A8A6A">
+          <div class="feat-icon">🌿</div>
+          <div class="feat-title">Lifestyle Routines</div>
+          <div class="feat-desc">From morning rituals to evening wind-downs, get a full daily schedule aligned with your constitution and the natural rhythms of the day.</div>
+        </div>
+        <div class="feat-card" style="border-top-color:#C9901A">
+          <div class="feat-icon">🍽️</div>
+          <div class="feat-title">Food & Herbal Guidance</div>
+          <div class="feat-desc">Learn which foods nourish your dosha and which create imbalance — backed by Ayurvedic tradition and presented in a simple, actionable format.</div>
+        </div>
+        <div class="feat-card" style="border-top-color:#B85A5A">
+          <div class="feat-icon">🎵</div>
+          <div class="feat-title">Music & Aromatherapy</div>
+          <div class="feat-desc">Multi-sensory wellness: curated music tempos and aromatic blends proven in Ayurvedic practice to restore balance for each dosha type.</div>
+        </div>
+        <div class="feat-card" style="border-top-color:#5A7A5A">
+          <div class="feat-icon">🛡️</div>
+          <div class="feat-title">Safety-First Design</div>
+          <div class="feat-desc">HIYA is strictly an educational wellness tool — never medical advice. Every response is scoped to lifestyle domains, with parental awareness built in.</div>
+        </div>
+      </div>
+
+      <!-- The Challenges -->
+      <div class="ornament">The Challenges</div>
+      <p class="section-eyebrow">Why HIYA?</p>
+      <h2 class="section-title">Maintaining holistic wellness <em>shouldn't feel complicated</em></h2>
+      <p class="section-body">Yet for most students, it does. The gap between ancient Ayurvedic wisdom and modern youth life is wide — and poorly bridged by existing tools.</p>
+      <div class="challenges-strip">
+        <div class="chal-card">
+          <div class="chal-icon">🌐</div>
+          <div class="chal-title">Scattered Guidance</div>
+          <div class="chal-desc">Students interested in Ayurveda rely on dozens of apps, blogs, and practitioners — making it nearly impossible to find consistent, personalized guidance in one place.</div>
+        </div>
+        <div class="chal-card">
+          <div class="chal-icon">📋</div>
+          <div class="chal-title">Unorganized Routines</div>
+          <div class="chal-desc">Without proper tracking tools, managing diet, herbal practices, meditation, and yoga schedules becomes overwhelming — leading to irregular or abandoned wellness habits.</div>
+        </div>
+        <div class="chal-card">
+          <div class="chal-icon">🎯</div>
+          <div class="chal-title">Lack of Personalization</div>
+          <div class="chal-desc">Most users struggle to identify which Ayurvedic remedies suit their unique body type. Generic advice leads to ineffective results and quick disengagement.</div>
+        </div>
+      </div>
+
+      <!-- Venn Diagram -->
+      <div class="venn-wrap">
+        <div class="venn-title">Where Ancient Wisdom Meets Modern Wellness</div>
+        <div class="venn-svg-wrap">
+          <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+            <defs>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Circle 1: Ayurveda -->
+            <circle cx="170" cy="155" r="110" fill="rgba(201,144,26,.12)" stroke="#C9901A" stroke-width="1.5"/>
+            <!-- Circle 2: AI -->
+            <circle cx="350" cy="155" r="110" fill="rgba(122,138,194,.12)" stroke="#7A8AC2" stroke-width="1.5"/>
+            <!-- Circle 3: Youth Wellness -->
+            <circle cx="260" cy="230" r="100" fill="rgba(58,138,106,.12)" stroke="#3A8A6A" stroke-width="1.5"/>
+            <!-- HIYA center -->
+            <circle cx="258" cy="183" r="38" fill="rgba(232,130,26,.18)" stroke="#E8821A" stroke-width="2" filter="url(#glow)"/>
+            <!-- Labels -->
+            <text x="90" y="110" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#C9901A" font-weight="600">AYURVEDA</text>
+            <text x="90" y="124" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#6B4A2A">5,000 years of</text>
+            <text x="90" y="135" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#6B4A2A">natural wisdom</text>
+            <text x="430" y="110" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#7A8AC2" font-weight="600">MODERN AI</text>
+            <text x="430" y="124" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#6B4A2A">Personalized</text>
+            <text x="430" y="135" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#6B4A2A">intelligence</text>
+            <text x="260" y="305" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#3A8A6A" font-weight="600">YOUTH WELLNESS</text>
+            <text x="260" y="316" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#6B4A2A">K–12 students</text>
+            <!-- Overlap labels -->
+            <text x="155" y="195" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#8A5A20">Dosha</text>
+            <text x="155" y="205" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#8A5A20">Profiling</text>
+            <text x="362" y="200" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#5A5A8A">Smart</text>
+            <text x="362" y="210" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#5A5A8A">Guidance</text>
+            <text x="258" y="155" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#5A6A5A">Routines</text>
+            <!-- Center HIYA label -->
+            <text x="258" y="179" text-anchor="middle" font-family="Cinzel,serif" font-size="14" fill="#C2511A" font-weight="700">HIYA</text>
+            <text x="258" y="193" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#8A4A1A">Your wellness</text>
+            <text x="258" y="203" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#8A4A1A">companion</text>
+          </svg>
+        </div>
+        <div class="venn-legend">
+          <div class="venn-leg-item"><div class="venn-leg-dot" style="background:#C9901A"></div>Ayurveda</div>
+          <div class="venn-leg-item"><div class="venn-leg-dot" style="background:#7A8AC2"></div>Modern AI</div>
+          <div class="venn-leg-item"><div class="venn-leg-dot" style="background:#3A8A6A"></div>Youth Wellness</div>
+          <div class="venn-leg-item"><div class="venn-leg-dot" style="background:#E8821A"></div>HIYA</div>
+        </div>
+      </div>
+
+    </div><!-- /intro-inner -->
+
+    <!-- ABOUT DHRITI -->
+    <div style="background:rgba(247,239,224,.7);border-top:1px solid rgba(44,26,14,.08);border-bottom:1px solid rgba(44,26,14,.08);">
+      <div class="about-dhriti">
+        <div class="dhriti-avatar">🪷</div>
+        <div>
+          <div class="section-eyebrow">The Creator</div>
+          <div class="dhriti-name">Upadhriti Ghosh</div>
+          <div class="dhriti-title">Researcher · 6th Grade · Central Magnet School, Murfreesboro TN</div>
+          <div class="dhriti-bio">
+            <p>Hi, I'm Dhriti — a sixth grader and proud Indian American. Last year, I visited India where my aunty gave me a book by Dr. Vasant Lad, one of the world's foremost Ayurvedic physicians. Reading that book and diving deep into blogs and research, I noticed something: there was almost no effort being made to bring AI and Ayurveda together.</p>
+            <p>That gap became my mission. My passion is to globalize this ancient Indian wisdom and empower young people everywhere with knowledge that has stood the test of thousands of years — all without side effects.</p>
+            <p>I'm an avid learner, constantly working to improve this experience and help others access something powerful, natural, and completely their own. HIYA is my way of making that happen.</p>
+          </div>
+          <div class="dhriti-chips">
+            <span class="dhriti-chip">🇮🇳 Indian American</span>
+            <span class="dhriti-chip">📚 Dr. Vasant Lad enthusiast</span>
+            <span class="dhriti-chip">🤖 AI + Ayurveda pioneer</span>
+            <span class="dhriti-chip">🌍 Globalizing ancient wisdom</span>
+            <span class="dhriti-chip">🏫 IEEE 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="land-begin-btn-wrap">
+      <p class="section-eyebrow" style="margin:0">Ready to Begin?</p>
+      <h2 class="section-title" style="text-align:center;margin:0">Discover your <em>Ayurvedic constitution</em></h2>
+      <p style="font-size:.88rem;color:var(--ink-soft);text-align:center;max-width:480px;line-height:1.7;">Take a 12-question dosha assessment and unlock a fully personalized wellness profile — including your dual-dosha type, daily routine, food guide, mindfulness practices, and more.</p>
+      <button class="btn-begin" onclick="initQuiz()">Begin Your Assessment →</button>
+      <p style="font-size:.65rem;color:var(--ink-faint);">Educational use only · Not medical advice · Free · No account required</p>
+    </div>
+
+  </div><!-- /land-intro -->
+</div><!-- /s-land -->
+
+
+<!-- ══════════════════════════════════════════════════
+     SCREEN 2: QUIZ
+═══════════════════════════════════════════════════ -->
+<div class="screen" id="s-quiz">
+  <div class="quiz-wrap">
+    <div class="quiz-topbar">
+      <button class="q-back" onclick="go('s-land')">←</button>
+      <div class="q-bar-out"><div class="q-bar-in" id="qbar"></div></div>
+      <span class="q-counter" id="qctr">1 / 12</span>
+    </div>
+    <p class="q-cat" id="qcat"></p>
+    <h2 class="q-text" id="qtxt"></h2>
+    <div class="q-opts" id="qopts"></div>
+    <div class="q-next-row">
+      <button class="btn-qnext" id="qnext" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SCREEN 3: RESULT
+═══════════════════════════════════════════════════ -->
+<div class="screen" id="s-result">
+  <div class="result-inner">
+
+    <!-- PERSONAL DOSHA VENN -->
+    <div class="result-venn">
+      <p class="rv-label">Your Constitutional Balance</p>
+      <div class="rv-svg-wrap" id="result-venn-svg"></div>
+      <div class="rv-legend" id="result-venn-legend"></div>
+    </div>
+
+    <!-- DUAL DOSHA HEADER -->
+    <div class="dual-header">
+      <p class="r-over">Your Ayurvedic Constitution</p>
+      <div class="dual-title">
+        <span class="d1" id="r-dom-name">—</span>
+        <span class="dual-sep">·</span>
+        <span id="r-sec-name">—</span>
+      </div>
+      <div class="dual-sub" id="r-dual-sub">Dual Dosha Type</div>
+    </div>
+
+    <!-- SPLIT CARDS -->
+    <div class="dosha-split">
+      <div class="ds-card ds-dominant" id="ds-dom">
+        <div class="ds-tag">Dominant</div>
+        <div class="ds-emoji" id="ds-dom-emoji"></div>
+        <div class="ds-name" id="ds-dom-name2"></div>
+        <div class="ds-elem" id="ds-dom-elem"></div>
+        <div class="ds-bar-wrap"><div class="ds-bar" id="ds-dom-bar"></div></div>
+        <div class="ds-pct" id="ds-dom-pct"></div>
+      </div>
+      <div class="ds-card ds-secondary" id="ds-sec">
+        <div class="ds-tag">Secondary</div>
+        <div class="ds-emoji" id="ds-sec-emoji"></div>
+        <div class="ds-name" id="ds-sec-name2"></div>
+        <div class="ds-elem" id="ds-sec-elem"></div>
+        <div class="ds-bar-wrap"><div class="ds-bar" id="ds-sec-bar"></div></div>
+        <div class="ds-pct" id="ds-sec-pct"></div>
+      </div>
+    </div>
+
+    <!-- SCORE BREAKDOWN -->
+    <div class="score-breakdown">
+      <div class="sb-label">All Three Doshas</div>
+      <div class="sb-rows" id="sb-rows"></div>
+    </div>
+
+    <!-- ELEMENTAL QUALITIES -->
+    <div class="elem-grid" id="elem-grid"></div>
+
+    <div class="r-line"></div>
+    <p class="r-desc" id="rdesc"></p>
+    <div class="r-traits" id="rtraits"></div>
+
+    <!-- ① DAILY ROUTINE -->
+    <div class="comp-section-title" style="animation-delay:.55s">
+      <span class="cst-icon">🌅</span>
+      <div><div class="cst-text">Daily Routine</div><div class="cst-sub">Ideal schedule for your dosha</div></div>
+      <div class="cst-line"></div>
+    </div>
+    <div class="comp-block" style="animation-delay:.6s">
+      <div class="routine-timeline" id="routine-timeline"></div>
+    </div>
+
+    <!-- ② FOODS -->
+    <div class="comp-section-title" style="animation-delay:.7s">
+      <span class="cst-icon">🍽️</span>
+      <div><div class="cst-text">Foods for Your Dosha</div><div class="cst-sub">Eat more · Eat less</div></div>
+      <div class="cst-line"></div>
+    </div>
+    <div class="comp-block" style="animation-delay:.75s">
+      <div class="foods-grid">
+        <div class="foods-col">
+          <div class="foods-col-hdr" style="color:var(--sage)">✓ Favour</div>
+          <div id="foods-yes"></div>
+        </div>
+        <div class="foods-col">
+          <div class="foods-col-hdr" style="color:var(--terra)">✕ Reduce</div>
+          <div id="foods-no"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ MINDFULNESS -->
+    <div class="comp-section-title" style="animation-delay:.85s">
+      <span class="cst-icon">🧘</span>
+      <div><div class="cst-text">Mindfulness & Breathing</div><div class="cst-sub">Practices tuned to your constitution</div></div>
+      <div class="cst-line"></div>
+    </div>
+    <div class="comp-block" style="animation-delay:.9s">
+      <div class="mind-cards" id="mind-cards"></div>
+    </div>
+
+    <!-- ④ MUSIC & AROMA -->
+    <div class="comp-section-title" style="animation-delay:1s">
+      <span class="cst-icon">🎵</span>
+      <div><div class="cst-text">Music & Aromatherapy</div><div class="cst-sub">Sensory wellness guide</div></div>
+      <div class="cst-line"></div>
+    </div>
+    <div class="comp-block" style="animation-delay:1.05s">
+      <div class="senses-grid" id="senses-grid"></div>
+    </div>
+
+    <!-- ⑤ COMPATIBILITY -->
+    <div class="comp-section-title" style="animation-delay:1.15s">
+      <span class="cst-icon">☯️</span>
+      <div><div class="cst-text">Dosha Balance Tips</div><div class="cst-sub">How your doshas interact</div></div>
+      <div class="cst-line"></div>
+    </div>
+    <div class="comp-block" style="animation-delay:1.2s">
+      <div id="compat-body"></div>
+      <div class="balance-chips" id="balance-chips"></div>
+    </div>
+
+    <div class="r-btns">
+      <button class="btn-tochat" onclick="openChat()">Chat with HIYA →</button>
+      <button class="btn-redo" onclick="initQuiz()">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SCREEN 4: CHAT
+═══════════════════════════════════════════════════ -->
+<div class="screen" id="s-chat">
+  <div class="chat-shell">
+    <div class="c-hdr">
+      <span class="c-logo">HIYA</span>
+      <div class="c-hdiv"></div>
+      <div class="c-pip" id="cpip"></div>
+      <div class="c-hinfo">
+        <div class="c-hname">Wellness Assistant</div>
+        <div class="c-hsub" id="chsub">Personalized for your dosha</div>
+      </div>
+      <button class="c-retake" onclick="initQuiz()">↺ Retake</button>
+    </div>
+    <div class="c-msgs" id="cmsgs"></div>
+    <div class="c-suggs" id="csuggs"></div>
+    <div class="c-irow">
+      <textarea class="c-ta" id="cta" placeholder="Ask about sleep, nutrition, stress, mindfulness, music, aromatherapy…" rows="1" onkeydown="onKey(event)" oninput="autoH(this)"></textarea>
+      <button class="btn-send" id="bsend" onclick="sendMsg()">➤</button>
+    </div>
+    <button class="about-tog" onclick="toggleAbout()"><span id="abarr">▸</span> About HIYA</button>
+    <div class="about-drw" id="abdraw">
+      <div class="about-grid">
+        <div><div class="a-card-label">What is HIYA?</div><div class="a-card-text">An AI wellness chatbot integrating 5,000-year-old Ayurvedic principles with modern nutrition science, mindfulness, music therapy, and aromatherapy — designed for K–12 students by Upadhriti Ghosh.</div></div>
+        <div><div class="a-card-label">Safety Promise</div><div class="a-card-text">HIYA provides lifestyle education only — never medical diagnoses or treatment advice. Always consult a qualified healthcare professional for medical concerns.</div></div>
+        <div><div class="a-card-label">Technology</div><div class="a-card-text">Built on the Anthropic Claude API with MIT App Inventor. IEEE Extended Abstract, Central Magnet School, Murfreesboro, TN, 2025.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const QS = [
+  // 1
+  { cat:"Body Frame & Energy", q:"How would you describe your natural body frame and baseline energy?", opts:[
+    { t:"Slim, light frame — variable energy that comes in creative bursts then fades quickly", d:"V" },
+    { t:"Medium, athletic build — strong focused energy that I can sustain for a task", d:"P" },
+    { t:"Solid, broad frame — steady, enduring energy but slow to get started", d:"K" },
+    { t:"Variable frame — I fluctuate between high energy and needing recovery time", d:"V" }
+  ]},
+  // 2
+  { cat:"Sleep Quality", q:"How do you typically experience sleep?", opts:[
+    { t:"Light and irregular — vivid dreams, I wake easily and vary in how much I need", d:"V" },
+    { t:"Moderate and purposeful — I sleep soundly but wake if stressed or overheated", d:"P" },
+    { t:"Deep and long — I sleep heavily and really struggle to get up in the morning", d:"K" },
+    { t:"Short but intense — I feel sharp quickly, rarely need much sleep", d:"P" }
+  ]},
+  // 3
+  { cat:"Stress Response", q:"When under pressure, your instinct is to…", opts:[
+    { t:"Spiral into worry — my mind races with what-ifs and I feel scattered", d:"V" },
+    { t:"Get sharp and driven — I want to take charge and solve it immediately", d:"P" },
+    { t:"Go quiet and wait — I withdraw, slow down, or put it off", d:"K" },
+    { t:"Seek reassurance — I reach out to people I trust and need grounding", d:"V" }
+  ]},
+  // 4
+  { cat:"Hunger & Appetite", q:"How would you describe your relationship with food and hunger?", opts:[
+    { t:"Irregular appetite — I forget to eat or snack impulsively on whatever is around", d:"V" },
+    { t:"Strong, predictable hunger — I get irritable and can't focus when I miss a meal", d:"P" },
+    { t:"Low appetite — I can easily skip meals without distress or much thought", d:"K" },
+    { t:"Comfort-driven — I gravitate toward warm, familiar, comforting foods", d:"V" }
+  ]},
+  // 5
+  { cat:"Learning Style", q:"How do you best absorb and remember new information?", opts:[
+    { t:"Through creative connections, movement, and varied stimulation", d:"V" },
+    { t:"Through critical analysis, debate, and structured argument", d:"P" },
+    { t:"Through steady repetition, practice, and real-world application over time", d:"K" },
+    { t:"Through visual maps, discussion, and collaborative exploration", d:"V" }
+  ]},
+  // 6
+  { cat:"Emotional Nature", q:"In your close relationships and emotions, you tend to be…", opts:[
+    { t:"Enthusiastic and loving but quick to feel anxious or emotionally unstable", d:"V" },
+    { t:"Passionate and loyal but prone to frustration, impatience, or jealousy", d:"P" },
+    { t:"Calm and devoted — deeply attached, sometimes to the point of possessiveness", d:"K" },
+    { t:"Warm and expressive — I feel things deeply and need connection to feel secure", d:"V" }
+  ]},
+  // 7
+  { cat:"Skin & Temperature", q:"How does your body generally feel in terms of temperature and skin?", opts:[
+    { t:"Dry skin, cold hands and feet — I always feel cold and love warmth", d:"V" },
+    { t:"Warm, oily skin — I run hot and prefer cool environments", d:"P" },
+    { t:"Cool, moist, smooth skin — I tolerate warmth but dislike humidity", d:"K" },
+    { t:"My skin and temperature change with the weather and seasons", d:"V" }
+  ]},
+  // 8
+  { cat:"Exercise Preference", q:"When it comes to physical activity, you prefer…", opts:[
+    { t:"Gentle, varied movement — yoga, dance, or short walks; I burn out if I overdo it", d:"V" },
+    { t:"Moderate, purposeful exercise — running, cycling, competitive sport", d:"P" },
+    { t:"Low-effort, consistent activity — I need motivation to start but feel better when I do", d:"K" },
+    { t:"Anything social — I like exercising with others more than going solo", d:"K" }
+  ]},
+  // 9
+  { cat:"Mind & Focus", q:"How would you describe your thinking and mental focus?", opts:[
+    { t:"Quick, creative, scattered — I think fast but lose focus easily and jump between ideas", d:"V" },
+    { t:"Sharp, analytical, intense — I concentrate deeply but can overthink or obsess", d:"P" },
+    { t:"Calm, methodical, slow to start — once I engage, I go deep and retain well", d:"K" },
+    { t:"Curious and wide-ranging — I love learning broadly but struggle to go deep", d:"V" }
+  ]},
+  // 10
+  { cat:"Nature & Seasons", q:"Which seasonal environment makes you feel most alive and balanced?", opts:[
+    { t:"Warm, humid summer — cold and wind make me feel anxious and ungrounded", d:"V" },
+    { t:"Cool autumn and winter — summer heat drains me and makes me irritable", d:"P" },
+    { t:"Warm, dry spring — cold and damp make me feel sluggish and heavy", d:"K" },
+    { t:"I feel most balanced when the weather is mild and not extreme", d:"P" }
+  ]},
+  // 11 — Dual-dosha crossover question
+  { cat:"Daily Rhythm", q:"Which combination of tendencies best describes your typical day?", opts:[
+    { t:"I start scattered and creative, but can lock into intense focus when something excites me", d:"V" },
+    { t:"I start with a clear agenda and drive hard until I hit a wall — then crash", d:"P" },
+    { t:"I start slow but once I'm warmed up, I work steadily for hours without needing breaks", d:"K" },
+    { t:"My energy is unpredictable — great bursts followed by real rest needs", d:"V" }
+  ]},
+  // 12 — Dual-dosha crossover question
+  { cat:"Balance & Imbalance", q:"When you are out of balance, which combination of symptoms do you notice most?", opts:[
+    { t:"Anxiety + racing thoughts AND skin flare-ups or overheating", d:"V" },
+    { t:"Irritability + perfectionism AND sluggishness when burned out", d:"P" },
+    { t:"Overthinking + worry AND weight gain or fluid retention", d:"K" },
+    { t:"Scattered energy + forgetfulness AND difficulty sleeping soundly", d:"V" }
+  ]}
+];
+
+const D = {
+  V:{name:"Vata",sk:"वात",el:"Air & Space",emoji:"🌬️",color:"#7A8AC2",bg:"rgba(122,138,194,.12)",
+    desc:"Your dominant constitution is Vata — the energy of movement, creativity, and change. You likely have a quick, imaginative mind, variable energy levels, and a natural flair for creative thinking. When balanced, Vata types are vibrant, enthusiastic, and inspiring. To stay in balance, ground yourself with warm foods, steady routines, calming breathwork, and restorative rest.",
+    traits:["Creative","Quick-minded","Adaptable","Imaginative","Enthusiastic","Light sleeper"],
+    suggs:["What foods calm Vata?","Help me manage anxiety","Best yoga poses for Vata","Evening wind-down routine"]},
+  P:{name:"Pitta",sk:"पित्त",el:"Fire & Water",emoji:"🔥",color:"#C25A2A",bg:"rgba(194,90,42,.12)",
+    desc:"Your dominant constitution is Pitta — the energy of transformation, ambition, and sharp intelligence. You likely have a focused, analytical mind and strong leadership instincts. When balanced, Pitta types are confident, articulate, and driven. To stay in balance, cool down with fresh foods, nature time, compassion practices, and avoid burning the candle at both ends.",
+    traits:["Driven","Analytical","Confident","Organized","Natural leader","Passionate"],
+    suggs:["What cooling foods help Pitta?","Managing stress and anger","Mindfulness for perfectionists","How to avoid burnout"]},
+  K:{name:"Kapha",sk:"कफ",el:"Earth & Water",emoji:"🌿",color:"#3A8A6A",bg:"rgba(58,138,106,.12)",
+    desc:"Your dominant constitution is Kapha — the energy of structure, endurance, and deep compassion. You likely have steady energy, strong memory, and a natural ability to nurture others. When balanced, Kapha types are calm, loving, and resilient. To stay in balance, invigorate yourself with stimulating foods, regular movement, upbeat music, and variety in your routine.",
+    traits:["Steady","Compassionate","Strong memory","Loyal","Enduring","Grounding"],
+    suggs:["How to boost Kapha energy?","Best foods for Kapha","Morning energizing routine","Music to beat sluggishness"]}
+};
+
+// Dual dosha type names
+const DUAL_NAMES = {
+  VV:"Pure Vata",VP:"Vata-Pitta",VK:"Vata-Kapha",
+  PV:"Vata-Pitta",PP:"Pure Pitta",PK:"Pitta-Kapha",
+  KV:"Vata-Kapha",KP:"Pitta-Kapha",KK:"Pure Kapha"
+};
+
+// ══ STATE ══
+let cur=0, answers=[], sel=null, dosha=null, secDosha=null, log=[];
+
+// ══ NAV ══
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    if(s.classList.contains('active')){s.classList.add('exit');setTimeout(()=>s.classList.remove('exit'),600);}
+    s.classList.remove('active');
+  });
+  setTimeout(()=>{
+    const el=document.getElementById(id);
+    el.classList.add('active');
+    el.scrollTop=0;
+  },80);
+}
+
+function scrollToIntro(){
+  document.getElementById('intro-section').scrollIntoView({behavior:'smooth'});
+}
+
+// ══ QUIZ ══
+function initQuiz(){
+  cur=0;answers=[];sel=null;
+  renderQ();go('s-quiz');
+}
+
+function renderQ(){
+  const q=QS[cur];
+  document.getElementById('qbar').style.width=`${(cur/QS.length)*100}%`;
+  document.getElementById('qctr').textContent=`${cur+1} / ${QS.length}`;
+  document.getElementById('qcat').textContent=q.cat;
+  document.getElementById('qtxt').textContent=q.q;
+  const el=document.getElementById('qopts');
+  el.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='q-opt';
+    b.innerHTML=`<span class="opt-ltr">${String.fromCharCode(65+i)}</span>${o.t}`;
+    b.onclick=()=>pick(i,b);
+    el.appendChild(b);
+  });
+  sel=null;
+  document.getElementById('qnext').classList.remove('on');
+}
+
+function pick(i,el){
+  document.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');sel=i;
+  document.getElementById('qnext').classList.add('on');
+}
+
+function nextQ(){
+  if(sel===null)return;
+  answers.push(QS[cur].opts[sel].d);
+  cur++;
+  if(cur>=QS.length)showResult();
+  else renderQ();
+}
+
+// ══ RESULT ══
+function showResult(){
+  const sc={V:0,P:0,K:0};
+  answers.forEach(a=>sc[a]++);
+  const sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  dosha=sorted[0][0];
+  secDosha=sorted[1][0];
+  const total=answers.length;
+  const dom=D[dosha],sec=D[secDosha];
+
+  // ── PERSONAL VENN DIAGRAM ──
+  const vPcts = {V:Math.round(sc.V/total*100), P:Math.round(sc.P/total*100), K:Math.round(sc.K/total*100)};
+  // Circle opacities based on score percentage (min .12, max .55)
+  const vOp = k => (.12 + (vPcts[k]/100)*0.43).toFixed(2);
+  const vStroke = k => (.3 + (vPcts[k]/100)*0.7).toFixed(2);
+  const vR = k => (70 + (vPcts[k]/100)*30); // radius 70-100
+  document.getElementById('result-venn-svg').innerHTML = `
+    <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <defs>
+        <filter id="vglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Vata circle (top-left) -->
+      <circle cx="140" cy="108" r="${vR('V')}" fill="rgba(122,138,194,${vOp('V')})" stroke="#7A8AC2" stroke-width="${vStroke('V')}" ${dosha==='V'?'filter="url(#vglow)"':''}/>
+      <!-- Pitta circle (top-right) -->
+      <circle cx="200" cy="108" r="${vR('P')}" fill="rgba(194,90,42,${vOp('P')})" stroke="#C25A2A" stroke-width="${vStroke('P')}" ${dosha==='P'?'filter="url(#vglow)"':''}/>
+      <!-- Kapha circle (bottom-center) -->
+      <circle cx="170" cy="168" r="${vR('K')}" fill="rgba(58,138,106,${vOp('K')})" stroke="#3A8A6A" stroke-width="${vStroke('K')}" ${dosha==='K'?'filter="url(#vglow)"':''}/>
+      <!-- YOU marker at intersection -->
+      <circle cx="170" cy="138" r="18" fill="rgba(232,130,26,.25)" stroke="#E8821A" stroke-width="2" filter="url(#vglow)"/>
+      <!-- Labels -->
+      <text x="95"  y="74" text-anchor="middle" font-family="Cinzel,serif"    font-size="9"   fill="#7A8AC2"  font-weight="600">VATA</text>
+      <text x="95"  y="86" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#7A8AC2" opacity=".7">${vPcts.V}%</text>
+      <text x="245" y="74" text-anchor="middle" font-family="Cinzel,serif"    font-size="9"   fill="#C25A2A"  font-weight="600">PITTA</text>
+      <text x="245" y="86" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#C25A2A" opacity=".7">${vPcts.P}%</text>
+      <text x="170" y="246" text-anchor="middle" font-family="Cinzel,serif"   font-size="9"   fill="#3A8A6A"  font-weight="600">KAPHA</text>
+      <text x="170" y="257" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#3A8A6A" opacity=".7">${vPcts.K}%</text>
+      <!-- YOU label -->
+      <text x="170" y="135" text-anchor="middle" font-family="Cinzel,serif"   font-size="7.5" fill="#C2511A" font-weight="700">YOU</text>
+      <text x="170" y="145" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="6.5" fill="#8A4A1A">${dom.name}–${sec.name}</text>
+    </svg>`;
+  document.getElementById('result-venn-legend').innerHTML =
+    ['V','P','K'].map(k=>`<div class="rv-leg"><div class="rv-dot" style="background:${D[k].color};opacity:${vOp(k)}"></div>${D[k].name} ${vPcts[k]}%</div>`).join('');
+
+  // Dual header
+  const dualKey=dosha+secDosha;
+  document.getElementById('r-dom-name').textContent=dom.name;
+  document.getElementById('r-dom-name').style.color=dom.color;
+  document.getElementById('r-sec-name').textContent=sec.name;
+  document.getElementById('r-sec-name').style.color=sec.color;
+  document.getElementById('r-dual-sub').textContent=DUAL_NAMES[dualKey]||`${dom.name}-${sec.name} Type`;
+
+  // Cards
+  const domCard=document.getElementById('ds-dom');
+  domCard.style.borderTopColor=dom.color;
+  document.getElementById('ds-dom-emoji').textContent=dom.emoji;
+  const dn=document.getElementById('ds-dom-name2');
+  dn.textContent=dom.name;dn.style.color=dom.color;
+  document.getElementById('ds-dom-elem').textContent=dom.el;
+  document.getElementById('ds-dom-pct').textContent=`${Math.round(sc[dosha]/total*100)}%`;
+  document.getElementById('ds-dom-pct').style.color=dom.color;
+  const domBar=document.getElementById('ds-dom-bar');
+  domBar.style.background=`linear-gradient(90deg,${dom.color},${dom.color}88)`;
+  setTimeout(()=>domBar.style.width=`${sc[dosha]/total*100}%`,200);
+
+  const secCard=document.getElementById('ds-sec');
+  secCard.style.borderTopColor=sec.color;
+  document.getElementById('ds-sec-emoji').textContent=sec.emoji;
+  const sn=document.getElementById('ds-sec-name2');
+  sn.textContent=sec.name;sn.style.color=sec.color;
+  document.getElementById('ds-sec-elem').textContent=sec.el;
+  document.getElementById('ds-sec-pct').textContent=`${Math.round(sc[secDosha]/total*100)}%`;
+  document.getElementById('ds-sec-pct').style.color=sec.color;
+  const secBar=document.getElementById('ds-sec-bar');
+  secBar.style.background=`linear-gradient(90deg,${sec.color},${sec.color}88)`;
+  setTimeout(()=>secBar.style.width=`${sc[secDosha]/total*100}%`,400);
+
+  // Score breakdown
+  const sbRows=document.getElementById('sb-rows');
+  sbRows.innerHTML=sorted.map(([key,val])=>{
+    const d2=D[key];
+    return `<div class="sb-row">
+      <span class="sb-icon">${d2.emoji}</span>
+      <div class="sb-info">
+        <div class="sb-name">${d2.name} <span style="font-size:.6rem;opacity:.45;letter-spacing:.1em;text-transform:uppercase;">· ${d2.el}</span></div>
+        <div class="sb-track"><div class="sb-fill" id="sbf-${key}" style="background:linear-gradient(90deg,${d2.color},${d2.color}88)"></div></div>
+      </div>
+      <span class="sb-val" style="color:${d2.color}">${val}/${total}</span>
+    </div>`;
+  }).join('');
+  setTimeout(()=>{sorted.forEach(([key,val],i)=>{setTimeout(()=>{const el=document.getElementById(`sbf-${key}`);if(el)el.style.width=`${val/total*100}%`;},i*150);});},300);
+
+  // Elemental qualities
+  const qualities={
+    V:[{icon:'💨',label:'Movement',val:'High & Variable'},{icon:'🌀',label:'Mind',val:'Quick & Creative'},{icon:'🍃',label:'Body',val:'Light & Slim'},{icon:'😴',label:'Sleep',val:'Light & Irregular'},{icon:'🌡️',label:'Temp',val:'Runs Cool'},{icon:'🍲',label:'Diet',val:'Warm & Grounding'}],
+    P:[{icon:'🔥',label:'Metabolism',val:'Strong & Fast'},{icon:'🧠',label:'Mind',val:'Sharp & Focused'},{icon:'💪',label:'Body',val:'Medium & Athletic'},{icon:'😴',label:'Sleep',val:'Moderate & Purposeful'},{icon:'🌡️',label:'Temp',val:'Runs Hot'},{icon:'🥗',label:'Diet',val:'Cool & Fresh'}],
+    K:[{icon:'🌍',label:'Stability',val:'Deep & Steady'},{icon:'💭',label:'Mind',val:'Calm & Methodical'},{icon:'🏋️',label:'Body',val:'Solid & Strong'},{icon:'😴',label:'Sleep',val:'Deep & Long'},{icon:'🌡️',label:'Temp',val:'Cool & Moist'},{icon:'🥦',label:'Diet',val:'Light & Spiced'}]
+  };
+  document.getElementById('elem-grid').innerHTML=qualities[dosha].map(q=>`
+    <div class="eq-card"><div class="eq-icon">${q.icon}</div><div class="eq-label">${q.label}</div><div class="eq-val">${q.val}</div></div>`).join('');
+
+  // Desc & traits
+  document.getElementById('rdesc').textContent=dom.desc;
+  document.getElementById('rtraits').innerHTML=dom.traits.map(t=>`<span class="r-trait" style="border-color:${dom.color}44;color:${dom.color}">${t}</span>`).join('');
+
+  // ① Routine
+  const routines={
+    V:[
+      {time:'6:00 AM',period:'Morning',label:'Warm sesame oil self-massage',detail:'Abhyanga (self-massage) with warm sesame oil grounds Vata\'s airy nature. Focus on the feet and scalp.'},
+      {time:'6:30 AM',period:'Morning',label:'Gentle yoga & Nadi Shodhana breathing',detail:'Slow, deliberate Cat-Cow, forward folds, and Alternate Nostril Breathing to settle the nervous system.'},
+      {time:'7:30 AM',period:'Morning',label:'Warm nourishing breakfast',detail:'Cooked oatmeal, stewed fruits, or warm rice porridge with ghee and cardamom. Avoid cold, raw foods.'},
+      {time:'12:00 PM',period:'Afternoon',label:'Main meal — warm, oily, and spiced',detail:'Vata digestion peaks at noon. Soups, stews, and well-cooked grains with warming spices like ginger.'},
+      {time:'3:00 PM',period:'Afternoon',label:'Creative work & short rest',detail:'Channel Vata\'s afternoon energy peak into creative tasks. A 10-minute rest prevents the 4 PM crash.'},
+      {time:'6:30 PM',period:'Evening',label:'Light, warm dinner before sunset',detail:'Small portions — soups or khichdi. Avoid eating late, as Vata digestion weakens significantly in the evening.'},
+      {time:'9:30 PM',period:'Night',label:'Wind-down ritual & early sleep',detail:'Warm milk with nutmeg, journaling, or gentle reading. Lights out by 10 PM to protect Vata\'s fragile sleep.'},
+    ],
+    P:[
+      {time:'5:30 AM',period:'Morning',label:'Cooling morning walk in fresh air',detail:'Walk before the sun\'s full heat. Pitta benefits most from early morning coolness to set a calm tone.'},
+      {time:'6:00 AM',period:'Morning',label:'Moon Salutations & Sheetali breathing',detail:'Forward folds, Sheetali (cooling breath), and meditation to soften the mind\'s sharp edge before the day.'},
+      {time:'7:00 AM',period:'Morning',label:'Moderate cooling breakfast',detail:'Sweet fruits, coconut water, or cooling barley porridge. Avoid spicy, salty, or acidic foods in the morning.'},
+      {time:'12:00 PM',period:'Afternoon',label:'Largest meal — cooling and nourishing',detail:'Pitta\'s digestion is strongest at noon. Cooling vegetables, mung dal, basmati rice, and fresh herbs.'},
+      {time:'2:00 PM',period:'Afternoon',label:'Focused analytical deep work',detail:'Pitta\'s sharp mind peaks in early afternoon. Use it purposefully — but take a break every 90 minutes.'},
+      {time:'6:00 PM',period:'Evening',label:'Relaxing, non-spicy dinner',detail:'Light and cooling — avoid skipping meals, as Pitta becomes irritable and sharp-tongued when hungry.'},
+      {time:'10:00 PM',period:'Night',label:'Screen-free wind-down',detail:'Avoid intense content or work debates before bed. A moonlight walk or light fiction supports Pitta\'s rest.'},
+    ],
+    K:[
+      {time:'5:00 AM',period:'Morning',label:'Early vigorous wake-up',detail:'Kapha benefits greatly from waking before 6 AM — the Kapha hour (6–10 AM) otherwise creates heaviness.'},
+      {time:'5:30 AM',period:'Morning',label:'Energizing exercise — run, dance, or yoga',detail:'Brisk Sun Salutations, jogging, or vigorous cycling to spark Kapha\'s slow-starting metabolism.'},
+      {time:'7:30 AM',period:'Morning',label:'Light or optional breakfast',detail:'A small warm spiced meal — or even skipping breakfast. Heavy dairy or sweets in the morning worsen Kapha.'},
+      {time:'12:00 PM',period:'Afternoon',label:'Main meal — light, spiced, and warming',detail:'Kapha digestion peaks at noon. Lentils, bitter greens, and pungent spices like mustard and pepper help.'},
+      {time:'2:00 PM',period:'Afternoon',label:'Avoid napping — take a brisk walk instead',detail:'Kapha types are prone to afternoon lethargy. A 15-minute brisk walk beats a nap for sustaining energy.'},
+      {time:'6:00 PM',period:'Evening',label:'Early, very light dinner',detail:'Small, warm, lightly spiced portions. The earlier and lighter, the better for Kapha\'s slow digestion.'},
+      {time:'10:00 PM',period:'Night',label:'Consistent, strict bedtime',detail:'Kapha sleeps deeply and long. A rigid bedtime prevents oversleeping and the morning heaviness that follows.'},
+    ]
+  };
+  document.getElementById('routine-timeline').innerHTML=routines[dosha].map((r,i,arr)=>`
+    <div class="rt-item">
+      <div class="rt-time-col"><div class="rt-time">${r.time}</div><div class="rt-period">${r.period}</div></div>
+      <div class="rt-dot-col">
+        <div class="rt-dot" style="border-color:${dom.color};background:${i===0?dom.color:'transparent'}"></div>
+        ${i<arr.length-1?'<div class="rt-line"></div>':''}
+      </div>
+      <div class="rt-content"><div class="rt-label">${r.label}</div><div class="rt-detail">${r.detail}</div></div>
+    </div>`).join('');
+
+  // ② Foods
+  const foods={
+    V:{yes:[{icon:'🍲',text:'Warm soups & stews'},{icon:'🫚',text:'Ghee & sesame oil'},{icon:'🧄',text:'Ginger, cinnamon, cardamom'},{icon:'🍌',text:'Ripe, sweet fruits'},{icon:'🌾',text:'Cooked oats, rice, wheat'},{icon:'🥛',text:'Warm milk with spices'}],
+       no:[{icon:'🥗',text:'Raw cold salads'},{icon:'🧊',text:'Iced drinks & smoothies'},{icon:'🫘',text:'Dry crackers & popcorn'},{icon:'☕',text:'Excess caffeine'},{icon:'🥦',text:'Raw cruciferous vegetables'},{icon:'🍦',text:'Cold desserts & ice cream'}]},
+    P:{yes:[{icon:'🥒',text:'Cucumber, zucchini, greens'},{icon:'🥛',text:'Sweet dairy — milk, ghee'},{icon:'🌿',text:'Cilantro, mint, fennel'},{icon:'🍉',text:'Sweet ripe fruits'},{icon:'🌾',text:'Basmati rice & barley'},{icon:'🫘',text:'Mung dal & lentils'}],
+       no:[{icon:'🌶️',text:'Hot chillies & spicy food'},{icon:'🧂',text:'Salty & fermented foods'},{icon:'☕',text:'Coffee & alcohol'},{icon:'🍋',text:'Sour citrus fruits'},{icon:'🥩',text:'Red meat'},{icon:'🛢️',text:'Fried & oily foods'}]},
+    K:{yes:[{icon:'🥦',text:'Bitter greens & vegetables'},{icon:'🫘',text:'Light legumes & lentils'},{icon:'🌶️',text:'Black pepper, mustard, ginger'},{icon:'🍎',text:'Apples, pears — astringent fruits'},{icon:'🌾',text:'Millet, quinoa, light grains'},{icon:'🍵',text:'Herbal teas — ginger, tulsi'}],
+       no:[{icon:'🧈',text:'Heavy dairy & cheese'},{icon:'🍬',text:'Sweets & refined sugar'},{icon:'🍞',text:'Wheat & heavy breads'},{icon:'🥩',text:'Fatty meats'},{icon:'🛢️',text:'Fried & oily foods'},{icon:'🧊',text:'Cold foods & ice cream'}]}
+  };
+  const fd=foods[dosha];
+  document.getElementById('foods-yes').innerHTML=fd.yes.map(f=>`<div class="food-chip yes"><span class="food-chip-icon">${f.icon}</span>${f.text}</div>`).join('');
+  document.getElementById('foods-no').innerHTML=fd.no.map(f=>`<div class="food-chip no"><span class="food-chip-icon">${f.icon}</span>${f.text}</div>`).join('');
+
+  // ③ Mindfulness
+  const mindfulness={
+    V:[
+      {icon:'🌬️',name:'Nadi Shodhana (Alternate Nostril Breathing)',desc:'Alternately close each nostril while breathing to balance left and right energy channels. Profoundly calms Vata anxiety and scattered thinking.',dur:'5–10 min daily'},
+      {icon:'🧘',name:'Body Scan Meditation',desc:'Lie down and slowly bring awareness through each body part from feet to crown. This grounds Vata\'s tendency to "live in the head."',dur:'10–15 min'},
+      {icon:'🌊',name:'Yoga Nidra (Yogic Sleep)',desc:'A guided relaxation that enters a deep hypnagogic state. Ideal for Vata\'s fragile nervous system — deeply restorative without requiring actual sleep.',dur:'20–30 min'},
+    ],
+    P:[
+      {icon:'🌙',name:'Sheetali Pranayama (Cooling Breath)',desc:'Curl your tongue and inhale slowly through the mouth as if sipping through a straw. Exhale through the nose. Directly cools Pitta\'s internal fire.',dur:'5–8 min daily'},
+      {icon:'💙',name:'Loving-Kindness Meditation (Metta)',desc:'Pitta types can be hard on themselves and others. This practice cultivates compassion — starting with oneself — softening the inner critic and perfectionist.',dur:'10–15 min'},
+      {icon:'🌿',name:'Mindful Nature Walk',desc:'Walk slowly in cool, green surroundings without your phone. Focus on sensory textures, sounds, and the color green — deeply balancing for Pitta\'s fire.',dur:'20–30 min'},
+    ],
+    K:[
+      {icon:'🔥',name:'Kapalabhati (Skull-Shining Breath)',desc:'Rapid, forceful exhales through the nose followed by passive inhales. Generates internal heat, clears mental fog, and powerfully counters Kapha sluggishness.',dur:'3–5 min'},
+      {icon:'⚡',name:'Dynamic Movement Meditation',desc:'Mindful brisk walking, conscious dance, or flowing yoga. Kapha stagnates when still — combining mindfulness with vigorous movement is the optimal balance.',dur:'15–20 min'},
+      {icon:'📝',name:'Morning Intention & Gratitude',desc:'Write three things you\'re grateful for and one clear intention for the day. This activates Kapha\'s deep emotional intelligence to create motivation from within.',dur:'5 min morning'},
+    ]
+  };
+  document.getElementById('mind-cards').innerHTML=mindfulness[dosha].map(m=>`
+    <div class="mind-card"><div class="mind-icon">${m.icon}</div>
+    <div><div class="mind-name">${m.name}</div><div class="mind-desc">${m.desc}</div><span class="mind-duration">⏱ ${m.dur}</span></div></div>`).join('');
+
+  // ④ Senses
+  const senses={
+    V:{
+      music:[{emoji:'🎶',text:'Slow grounding ragas (Bhairavi)'},{emoji:'🎹',text:'Ambient piano — Satie, Brian Eno'},{emoji:'🪘',text:'Gentle drumming & bass tones'},{emoji:'🌊',text:'Rain sounds, ocean waves'}],
+      aroma:[{emoji:'🌸',text:'Lavender — calms anxiety'},{emoji:'🌹',text:'Rose — soothes the heart'},{emoji:'🫚',text:'Warm sandalwood & sesame'},{emoji:'🍊',text:'Sweet orange — uplifts gently'}],
+      musicNote:'Favour slow tempos (60–70 BPM) and warm, low-frequency tones to ground Vata\'s airy nature.',
+      aromaNote:'Use a diffuser or warm oil massage. Avoid sharp, stimulating scents. Warmth is key for Vata.'
+    },
+    P:{
+      music:[{emoji:'🎵',text:'Cool melodic jazz (Miles Davis)'},{emoji:'🎸',text:'Soft folk & acoustic guitar'},{emoji:'🎶',text:'Classical — Debussy, Chopin'},{emoji:'🌿',text:'Forest & flowing water sounds'}],
+      aroma:[{emoji:'🌿',text:'Peppermint — cools & clarifies'},{emoji:'🌲',text:'Sandalwood — grounding & cooling'},{emoji:'🌸',text:'Jasmine — softens intensity'},{emoji:'🌿',text:'Vetiver — earthy & deeply calming'}],
+      musicNote:'Choose music in cooling keys without aggressive rhythms. Natural sounds in D or G major work beautifully.',
+      aromaNote:'Avoid warming scents like cinnamon or clove. Favour cool, green, and floral aromas for Pitta.'
+    },
+    K:{
+      music:[{emoji:'🥁',text:'Upbeat world drumming rhythms'},{emoji:'🎺',text:'Energetic jazz & brass'},{emoji:'🎵',text:'Pop & dance with strong beat'},{emoji:'🎶',text:'Morning ragas — Bhairav, Bhairavi'}],
+      aroma:[{emoji:'🍋',text:'Lemon & grapefruit — energizes'},{emoji:'🌶️',text:'Black pepper — stimulates'},{emoji:'🌿',text:'Eucalyptus — clears & awakens'},{emoji:'🫚',text:'Frankincense — uplifts the spirit'}],
+      musicNote:'Kapha thrives with fast tempos (100–130 BPM). Energizing rhythm stimulates metabolism and lifts mood.',
+      aromaNote:'Use citrus and spicy scents in the morning. Diffuse during study to counter mental fog and lethargy.'
+    }
+  };
+  const sd=senses[dosha];
+  document.getElementById('senses-grid').innerHTML=`
+    <div class="sense-card"><div class="sense-type">🎵 Music</div>
+    ${sd.music.map(s=>`<div class="sense-item"><span class="sense-emoji">${s.emoji}</span><span class="sense-text">${s.text}</span></div>`).join('')}
+    <div class="sense-note">${sd.musicNote}</div></div>
+    <div class="sense-card"><div class="sense-type">🌸 Aromatherapy</div>
+    ${sd.aroma.map(s=>`<div class="sense-item"><span class="sense-emoji">${s.emoji}</span><span class="sense-text">${s.text}</span></div>`).join('')}
+    <div class="sense-note">${sd.aromaNote}</div></div>`;
+
+  // ⑤ Compatibility
+  const compat={
+    VV:{badge:'balance',desc:'Two Vata types spark extraordinary creative magic but may both drift into anxiety. Ground together through shared routines, warm meals, and calming practices.'},
+    VP:{badge:'harmony',desc:'A natural complement — Pitta\'s laser focus steadies Vata\'s creative energy, while Vata\'s playfulness softens Pitta\'s intensity. Balance pacing and communication styles.'},
+    VK:{badge:'harmony',desc:'Kapha\'s deep steadiness grounds Vata beautifully. Vata brings inspiration that motivates Kapha out of stagnation. Honour each other\'s very different rhythms.'},
+    PP:{badge:'challenge',desc:'Two Pittas can compete for control — both want perfection and leadership. Cultivate shared cooling practices and consciously take turns directing the energy.'},
+    PK:{badge:'balance',desc:'Pitta drives, Kapha endures — together they can build with power and consistency. Pitta must avoid dominating Kapha\'s deep, gentle nature.'},
+    KK:{badge:'balance',desc:'Deeply loyal and stable — but prone to comfortable stagnation together. Actively plan new experiences and challenge each other to grow beyond familiar routines.'}
+  };
+  const allD=['V','P','K'];
+  document.getElementById('compat-body').innerHTML=allD.map(other=>{
+    const ck=[dosha,other].sort().join('');
+    const c=compat[ck]||compat[dosha+other]||compat[other+dosha];
+    if(!c)return'';
+    const badgeClass={'harmony':'badge-harmony','balance':'badge-balance','challenge':'badge-challenge'}[c.badge];
+    return `<div class="compat-pair">
+      <div class="compat-emojis">${D[dosha].emoji}${D[other].emoji}</div>
+      <div style="flex:1"><div class="compat-label">${D[dosha].name} + ${D[other].name}</div><div class="compat-desc">${c.desc}</div></div>
+      <div class="compat-badge ${badgeClass}">${c.badge}</div>
+    </div>`;
+  }).join('');
+
+  const balanceTips={
+    V:['Stay warm','Eat regularly','Daily routine','Rest deeply','Move gently','Limit screens'],
+    P:['Stay cool','Forgive freely','Eat on time','Nature time','Avoid overwork','Cooling breath'],
+    K:['Wake early','Move daily','Eat lightly','Try new things','Seek stimulation','Skip afternoon naps']
+  };
+  document.getElementById('balance-chips').innerHTML=balanceTips[dosha].map(t=>`<span class="balance-chip">${t}</span>`).join('');
+
+  go('s-result');
+}
+
+// ══ CHAT ══
+function openChat(){
+  const d=D[dosha];log=[];
+  const pip=document.getElementById('cpip');
+  pip.style.background=d.bg;pip.style.border=`1px solid ${d.color}55`;pip.textContent=d.emoji;
+  document.getElementById('chsub').textContent=`${d.name}-${D[secDosha].name} · Personalized`;
+  document.getElementById('cmsgs').innerHTML='';
+  const suggs=document.getElementById('csuggs');
+  suggs.innerHTML=d.suggs.map(s=>`<button class="sugg">${s}</button>`).join('');
+  suggs.querySelectorAll('.sugg').forEach((btn,i)=>{btn.onclick=()=>useSugg(d.suggs[i]);});
+  addMsg('hiya',`Namaste! 🙏 I'm HIYA, your personal wellness companion.\n\nBased on your assessment, your primary constitution is **${d.name}** (${d.el}) with **${D[secDosha].name}** as your secondary — making you a **${d.name}-${D[secDosha].name} type**.\n\nI'm here to support your wellness journey through nutrition, sleep, stress management, mindfulness, music therapy, and aromatherapy — all tailored to your unique dosha profile.\n\n*Note: HIYA is a wellness education tool. For medical concerns, please consult a qualified healthcare professional.*`);
+  go('s-chat');
+}
+
+function addMsg(role,md){
+  const msgs=document.getElementById('cmsgs');
+  const d=dosha?D[dosha]:null;
+  const wrap=document.createElement('div');wrap.className=`msg ${role}`;
+  const av=document.createElement('div');av.className='m-av';
+  if(role==='hiya'){av.textContent=d?d.emoji:'🪷';if(d)av.style.background=d.bg;}
+  else{av.textContent='You';}
+  const body=document.createElement('div');body.className='m-body';
+  const bub=document.createElement('div');bub.className='m-bubble';
+  bub.innerHTML=md.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+  body.appendChild(bub);
+  if(role==='hiya'){wrap.appendChild(av);wrap.appendChild(body);}
+  else{wrap.appendChild(body);wrap.appendChild(av);}
+  msgs.appendChild(wrap);
+  msgs.scrollTop=99999;
+}
+
+function addTyping(){
+  const msgs=document.getElementById('cmsgs');
+  const d=dosha?D[dosha]:null;
+  const wrap=document.createElement('div');wrap.className='msg hiya';wrap.id='typing-row';
+  const av=document.createElement('div');av.className='m-av';av.textContent=d?d.emoji:'🪷';if(d)av.style.background=d.bg;
+  const body=document.createElement('div');body.className='m-body';
+  const bub=document.createElement('div');bub.className='m-bubble';
+  bub.innerHTML='<div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  body.appendChild(bub);wrap.appendChild(av);wrap.appendChild(body);
+  msgs.appendChild(wrap);msgs.scrollTop=99999;
+}
+function rmTyping(){document.getElementById('typing-row')?.remove();}
+
+async function sendMsg(){
+  const ta=document.getElementById('cta');
+  const txt=ta.value.trim();if(!txt)return;
+  const d=D[dosha];
+  ta.value='';ta.style.height='auto';
+  document.getElementById('bsend').disabled=true;
+  document.getElementById('csuggs').innerHTML='';
+  addMsg('user',txt);
+  log.push({role:'user',content:txt});
+  addTyping();
+
+  const sys=`You are HIYA (Holistic Insights for Youth Awareness), a warm and knowledgeable AI wellness companion for K–12 students, created by student researcher Upadhriti Ghosh (Dhriti) at Central Magnet School, Murfreesboro, TN (IEEE Extended Abstract, 2025).
+
+The student's Ayurvedic constitution: **${d.name}-${D[secDosha].name} type** (Primary: ${d.name} · ${d.el}; Secondary: ${D[secDosha].name} · ${D[secDosha].el}).
+${d.name} traits: ${d.traits.join(', ')}.
+
+Your role:
+• Provide warm, age-appropriate wellness education tailored to their dosha profile
+• Cover ONLY these wellness domains: nutrition, sleep hygiene, mindfulness, breathing exercises, music therapy, aromatherapy, yoga, and daily lifestyle routines
+• Integrate Ayurvedic reasoning naturally — explain the 'why' in accessible language
+• Keep responses conversational and concise — 2–4 short paragraphs
+• Use **bold** sparingly for key Ayurvedic terms
+• NEVER provide medical diagnoses, prescriptions, or treatment plans
+• If asked about medical symptoms or illness, warmly redirect: "That's a question for a qualified healthcare professional or your parents."
+• You represent a wellness education project — not a medical service
+• Speak to young students: encouraging, curious, never condescending`;
+
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:log})});
+    const data=await res.json();
+    const reply=data.content?.map(c=>c.text||'').join('')||"I'm having trouble responding right now — please try again! 🙏";
+    rmTyping();log.push({role:'assistant',content:reply});addMsg('hiya',reply);
+  }catch(e){rmTyping();addMsg('hiya',"I'm having trouble connecting right now. Please try again in a moment! 🙏");}
+  document.getElementById('bsend').disabled=false;
+}
+
+function useSugg(t){const ta=document.getElementById('cta');ta.value=t;autoH(ta);sendMsg();}
+function onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function autoH(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px';}
+function toggleAbout(){const d=document.getElementById('abdraw');d.classList.toggle('open');document.getElementById('abarr').textContent=d.classList.contains('open')?'▾':'▸';}
+</script>
+</body>
+</html>
